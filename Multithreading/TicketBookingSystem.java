@@ -78,4 +78,45 @@ Possible Output
     Remaining Seats = 1
 
     Thread3 Booking Failed
-*/
+*/class Theater {
+    private int totalSeats = 5;
+
+    public synchronized void bookSeat(int seats) {
+        if (totalSeats >= seats) {
+            System.out.println(Thread.currentThread().getName() + " Booking Successful");
+            totalSeats -= seats;
+            System.out.println("Remaining Seats = " + totalSeats);
+        } else {
+            System.out.println(Thread.currentThread().getName() + " Booking Failed");
+        }
+    }
+}
+
+class BookingThread extends Thread {
+    private Theater theater;
+    private int seatsRequired;
+
+    public BookingThread(Theater theater, int seatsRequired, String name) {
+        this.theater = theater;
+        this.seatsRequired = seatsRequired;
+        setName(name);
+    }
+
+    public void run() {
+        theater.bookSeat(seatsRequired);
+    }
+}
+
+public class TicketBookingSystem {
+    public static void main(String[] args) {
+        Theater theater = new Theater();
+
+        BookingThread thread1 = new BookingThread(theater, 2, "Thread1");
+        BookingThread thread2 = new BookingThread(theater, 2, "Thread2");
+        BookingThread thread3 = new BookingThread(theater, 2, "Thread3");
+
+        thread1.start();
+        thread2.start();
+        thread3.start();
+    }
+}
