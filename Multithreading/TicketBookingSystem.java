@@ -1,81 +1,59 @@
-/*
-Ticket Booking System
+package JAVA_DAY_15;
+class Theater {
 
-A movie theater has:
+    int totalSeats =4;
 
-Total Seats = 5
+    public synchronized void bookSeat(int seats) {
 
-Create:
+        if (totalSeats >= seats) {
 
-Multiple booking threads
-Requirements
-Each thread tries to book seats.
-If seats are available, booking succeeds.
-Otherwise print:
-Booking Failed
+            System.out.println(Thread.currentThread().getName()+ " Booking Successful");
 
-Concepts Tested
-Threads
-Shared Resource
-Synchronized Method
+            totalSeats = totalSeats - seats;
 
-Instructions - 
-Create class Theater
+            System.out.println("Remaining Seats = " + totalSeats);
 
-    Variable:
-        totalSeats = 5
+        } else {
 
-    synchronized method bookSeat(int seats)
+            System.out.println(Thread.currentThread().getName()+ " Booking Failed");
+        }
+    }
+}
 
-        If totalSeats >= seats
+class BookingThread extends Thread {
 
-            Print:
-                ThreadName + " Booking Successful"
+    Theater theater;
+    int seatsRequired;
 
-            totalSeats = totalSeats - seats
+    BookingThread(Theater theater, int seatsRequired) {
+        this.theater = theater;
+        this.seatsRequired = seatsRequired;
+    }
 
-            Print remaining seats
+    public void run() {
+        theater.bookSeat(seatsRequired);
+    }
+}
 
-        Else
+public class MOVIE_TICKET_BOOKING_SYSTEM {
 
-            Print:
-                ThreadName + " Booking Failed"
+    public static void main(String[] args) {
+    	// TODO Auto-generated method stub
+    	
+        Theater theater = new Theater();
 
+        BookingThread t1 = new BookingThread(theater, 1);
+        BookingThread t2 = new BookingThread(theater, 1);
+        BookingThread t3 = new BookingThread(theater, 1);
+        BookingThread t4 = new BookingThread(theater, 1);
+        t1.setName("SUNIL");
+        t2.setName("ARJUN");
+        t3.setName("KRISHNA");
+        t4.setName("BALRAM");
 
-Create class BookingThread extends Thread
-
-    Theater theater
-    int seatsRequired
-
-    Constructor receives:
-        theater
-        seatsRequired
-
-    run()
-
-        theater.bookSeat(seatsRequired)
-
-
-Main Method
-
-    Create Theater object
-
-    Create Thread1 -> wants 2 seats
-    Create Thread2 -> wants 2 seats
-    Create Thread3 -> wants 2 seats
-
-    Start Thread1
-    Start Thread2
-    Start Thread3
-
-
-Possible Output
-
-    Thread1 Booking Successful
-    Remaining Seats = 3
-
-    Thread2 Booking Successful
-    Remaining Seats = 1
-
-    Thread3 Booking Failed
-*/
+        t1.start();
+        t2.start();
+        t3.start();
+        t4.start();
+    }
+}
